@@ -18,7 +18,9 @@ if [[ "${DB_CONNECTION:=sqlite}" = "sqlite" ]]; then
         if [[ ! -L "/app/www/database/database.sqlite" ]]; then
             ln -s "/config/database.sqlite" "/app/www/database/database.sqlite"
         fi
-        lsiown abc:abc /app/www/database/database.sqlite
+        lsiown abc:abc \
+            /app/www/database/database.sqlite \
+            /config/database.sqlite
     fi
     export DB_CONNECTION=sqlite
     printf '%s' "sqlite" > /run/s6/container_environment/DB_CONNECTION
@@ -89,7 +91,7 @@ s6-setuidgid abc php /app/www/artisan optimize --no-ansi -q
 s6-setuidgid abc php /app/www/artisan filament:cache-components --no-ansi -q
 
 # Migrate database
-s6-setuidgid abc php /app/www/artisan migrate --force --no-ansi -q
+s6-setuidgid abc php /app/www/artisan migrate --force --no-ansi
 
 lsiown -R abc:abc \
     /config
