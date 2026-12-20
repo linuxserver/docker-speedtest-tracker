@@ -30,7 +30,7 @@ RUN \
   if [ -z ${CLI_VERSION+x} ]; then \
     CLI_VERSION=$(curl -Ls https://packagecloud.io/ookla/speedtest-cli/debian/dists/bookworm/main/binary-amd64/Packages \
     | sed -n '/Package: speedtest/,/Homepage:/p' \
-    | grep -oP 'Version: \K\S+' | cut -d. -f1-3); \
+    | grep -oP 'Version: \K\S+' | cut -d. -f1-3 | sort -V | tail -1); \
   fi && \
   curl -o \
     /tmp/speedtest-cli.tgz -L \
