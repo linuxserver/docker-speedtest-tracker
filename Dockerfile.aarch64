@@ -65,7 +65,7 @@ RUN \
   echo "**** setup php opcache ****" && \
   { \
     echo 'opcache.enable_cli=1'; \
-  } > /etc/php85/conf.d/opcache-recommended.ini \
+  } > /etc/php85/conf.d/opcache-recommended.ini && \
   { \
     echo 'post_max_size = 100M'; \
     echo 'upload_max_filesize = 100M'; \
