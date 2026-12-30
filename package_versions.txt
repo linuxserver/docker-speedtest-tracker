@@ -229,7 +229,7 @@ spatie/laravel-webhook-server                3.11.0            php-composer
 spatie/ping                                  1.2.3             php-composer    
 spatie/shiki-php                             2.4.0             php-composer    
 spatie/temporary-directory                   2.4.0             php-composer    
-sqlite-libs                                  3.54.1-r1         apk             
+sqlite-libs                                  3.54.1-r2         apk             
 ssl_client                                   1.37.0-r35        apk             
 ssmtp                                        2.64-r23          apk             
 swagger-php-tools                            1.0.0             npm             
